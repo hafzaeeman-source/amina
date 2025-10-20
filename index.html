@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Happy Birthday Amina Naz 🎉</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Great+Vibes&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg1: #ffd1dc; --bg2:#fff0f5; --accent:#ff1493; --muted:#444;
+    --glass: rgba(255,255,255,0.6);
+  }
+  /* Theme variables applied dynamically */
+  body{ margin:0; font-family:'Poppins',sans-serif; background:linear-gradient(135deg,var(--bg1),var(--bg2)); min-height:100vh; color:var(--muted); overflow-x:hidden; }
+  .wrap{ max-width:1100px; margin:0 auto; padding:28px; position:relative; z-index:5; }
+  header{ display:flex; gap:12px; align-items:center; justify-content:space-between; flex-wrap:wrap; }
+  .brand{ display:flex; align-items:center; gap:12px; }
+  .logo{ font-family:'Great Vibes',cursive; font-size:2rem; color:var(--accent); text-shadow:0 4px 18px rgba(0,0,0,0.08); }
+  .controls{ display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
+  .btn{ background:var(--glass); border:none; padding:8px 12px; border-radius:999px; cursor:pointer; font-weight:600; box-shadow:0 6px 18px rgba(0,0,0,0.08); }
+  .btn.small{ padding:6px 8px; font-size:0.9rem; }
+  .toggle{ display:flex; gap:6px; align-items:center; }
+
+  /* Gift landing overlay */
+  #gift-overlay{ position:fixed; inset:0; display:flex; align-items:center; justify-content:center; background:linear-gradient(180deg, rgba(255,255,255,0.05), rgba(0,0,0,0.12)); z-index:60; }
+  .gift-card{ width:320px; max-width:86%; background:rgba(255,255,255,0.9); border-radius:20px; padding:22px; text-align:center; box-shadow:0 20px 50px rgba(0,0,0,0.18); }
+  .gift-box{ width:140px; height:140px; margin:0 auto 16px; background:var(--accent); border-radius:16px; position:relative; cursor:pointer; display:flex; align-items:center; justify-content:center; color:white; font-size:2.2rem; }
+  .ribbon-v{ position:absolute; left:50%; top:0; transform:translateX(-50%); width:28px; height:140px; background:rgba(255,255,255,0.85); border-radius:6px; }
+  .ribbon-h{ position:absolute; top:18px; left:0; right:0; height:30px; background:rgba(255,255,255,0.85); border-radius:12px 12px 0 0; }
+
+  /* Main content hidden until opened */
+  #main{ display:none; padding-top:14px; }
+
+  .hero{
+    display:grid; grid-template-columns:1fr 420px; gap:28px; align-items:center;
+  }
+  @media (max-width:900px){ .hero{ grid-template-columns:1fr; } .logo{ font-size:1.6rem } }
+
+  .card{
+    background: linear-gradient(180deg, rgba(255,255,255,0.7), rgba(255,255,255,0.55));
+    border-radius:20px; padding:20px; box-shadow:0 10px 30px rgba(0,0,0,0.08);
+  }
+
+  .title{ font-size:2.4rem; color:var(--accent); margin:6px 0 10px; }
+  .subtitle{ font-size:1.05rem; color:var(--muted); margin-bottom:14px; line-height:1.5; }
+
+  /* Slide carousel */
+  .slides{ position:relative; min-height:220px; display:flex; align-items:center; justify-content:center; }
+  .slide{ position:absolute; inset:0; opacity:0; transform:translateY(10px); transition:all .6s cubic-bezier(.2,.9,.2,1); padding:18px; display:flex; align-items:center; justify-content:center; text-align:center; }
+  .slide.active{ opacity:1; transform:translateY(0); }
+  .slide p{ font-size:1.05rem; max-width:560px; color:var(--muted); }
+
+  .slide-nav{ display:flex; gap:8px; justify-content:center; margin-top:12px; }
+  .dot{ width:10px; height:10px; border-radius:50%; background:rgba(0,0,0,0.12); cursor:pointer; }
+  .dot.active{ box-shadow:0 0 0 4px rgba(0,0,0,0.06); background:var(--accent); }
+
+  /* Photo gallery */
+  .gallery{ display:flex; gap:10px; flex-wrap:wrap; justify-content:center; margin-top:14px; }
+  .gallery img{ width:130px; height:130px; object-fit:cover; border-radius:14px; box-shadow:0 8px 20px rgba(0,0,0,0.08); transition:transform .3s; }
+  .gallery img:hover{ transform:scale(1.06); }
+
+  /* Right panel */
+  .right-panel{ display:flex; flex-direction:column; gap:12px; align-items:center; }
+  .music-card{ width:100%; padding:14px; border-radius:14px; display:flex; gap:10px; align-items:center; }
+  .music-info{ flex:1; text-align:left; }
+  .music-controls{ display:flex; gap:8px; align-items:center; }
+
+  /* Theme buttons */
+  .theme-picker{ display:flex; gap:8px; align-items:center; }
+  .theme-swatch{ width:36px; height:36px; border-radius:10px; cursor:pointer; border:2px solid rgba(0,0,0,0.06); box-shadow:0 8px 18px rgba(0,0,0,0.08); }
+
+  /* Toggle small */
+  .small-toggle{ font-size:0.9rem; }
+
+  footer{ margin-top:20px; text-align:center; font-size:0.95rem; color:rgba(0,0,0,0.45); }
+
+  /* Particles canvas layer */
+  canvas.particles{ position:fixed; inset:0; pointer-events:none; z-index:2; }
+
+  /* Fancy header ribbon */
+  .ribbon{
+    position:relative; display:inline-block; padding:8px 18px; border-radius:999px; background:linear-gradient(90deg, rgba(255,255,255,0.15), rgba(255,255,255,0.05)); box-shadow:0 8px 30px rgba(0,0,0,0.06);
+  }
+
+</style>
+</head>
+<body>
+
+<!-- PART 1: Gift Overlay (user must click to open; audio will then play) -->
+<div id="gift-overlay">
+  <div class="gift-card">
+    <div class="gift-box" id="giftBtn" title="Click to open!">
+      <div class="ribbon-v"></div>
+      <div class="ribbon-h"></div>
+      🎁
+    </div>
+    <h3 style="margin:8px 0 6px; color:var(--accent)">A Special Surprise for Amina </h3>
+    <p style="margin:0 4px 12px; color:var(--muted)">Click the gift to open your birthday surprise. (From Hafza 💖)</p>
+    <div style="display:flex; gap:8px; justify-content:center; margin-top:8px;">
+      <button class="btn small" id="openNow">Open</button>
+      <button class="btn small" id="skipAnim">Just show page</button>
+    </div>
+  </div>
+</div>
+
+<!-- PARTICLES CANVAS -->
+<canvas id="particles" class="particles"></canvas>
+
+<!-- MAIN PAGE -->
+<div id="main" class="wrap" aria-live="polite">
+  <header>
+    <div class="brand">
+      <div class="logo">Amina's Day ✨</div>
+      <div>
+        <div style="font-size:0.9rem; color:rgba(0,0,0,0.55)">31 October • Make it unforgettable</div>
+      </div>
+    </div>
+
+    <div class="controls">
+      <div class="theme-picker" title="Switch themes">
+        <div class="theme-swatch" id="theme1" style="background:linear-gradient(135deg,#ffb6d9,#9b59ff)"></div>
+        <div class="theme-swatch" id="theme2" style="background:linear-gradient(135deg,#b8e1ff,#ffd88a)"></div>
+        <div class="theme-swatch" id="theme3" style="background:linear-gradient(135deg,#ffd9f2,#d7f7e7)"></div>
+      </div>
+
+      <div class="toggle small-toggle">
+        <label style="font-size:0.95rem; color:rgba(0,0,0,0.6); margin-right:6px">Effects</label>
+        <select id="effectSelect" class="btn small">
+          <option value="hearts">Sparkles & Hearts</option>
+          <option value="balloons">Balloons</option>
+          <option value="both">Both</option>
+          <option value="none">None</option>
+        </select>
+      </div>
+
+      <div class="toggle small-toggle">
+        <label style="font-size:0.95rem; color:rgba(0,0,0,0.6); margin-right:6px">Music</label>
+        <select id="musicSelect" class="btn small">
+          <option value="piano">Birthday-piano</option>
+          <option value="pop">Soft piano</option>
+          <option value="none">Mute</option>
+        </select>
+      </div>
+
+    </div>
+  </header>
+
+  <main class="hero" style="margin-top:18px;">
+    <!-- LEFT: Messages + gallery -->
+    <section>
+      <div class="card">
+        <div style="display:flex; align-items:center; gap:12px; justify-content:center; flex-direction:column;">
+          <div class="title">Happy Birthday, Amina 🎂</div>
+          <div class="subtitle">A little page full of love, memories, and surprises — from your best friend, Hafza 💕</div>
+        </div>
+
+        <div class="slides" id="slides">
+          <!-- Slide 1 -->
+          <div class="slide active" data-index="0">
+            <p style="font-size:1.08rem;">
+              My dearest Amina — since the day we met, you’ve turned ordinary moments into unforgettable memories.
+              Your smile is my favourite thing and your kindness inspires me every day. Thank you for being my rock and my reason to laugh.
+              Wishing you a birthday as beautiful as your heart.
+            </p>
+          </div>
+          <!-- Slide 2 -->
+          <div class="slide" data-index="1">
+            <p>
+              I remember the times we stayed up talking about everything and nothing — those nights are treasures I hold close.
+              May this year bring you big dreams, small joys, and endless reasons to celebrate. You deserve the world.
+            </p>
+          </div>
+          <!-- Slide 3 -->
+          <div class="slide" data-index="2">
+            <p>
+              To more adventures together, late-night chai, silly selfies, and silly fights that end in laughter. I love you so much.
+              Happy Birthday, best friend — today we celebrate you! 🎉
+            </p>
+          </div>
+        </div>
+
+        <div class="slide-nav" style="margin-top:14px;" id="dots"></div>
+        <div style="display:flex; gap:10px; justify-content:center; margin-top:10px;">
+          <button class="btn small" id="prevSlide">◀ Prev</button>
+          <button class="btn small" id="nextSlide">Next ▶</button>
+          <button class="btn small" id="autoToggle">Auto: On</button>
+        </div>
+
+        <div class="gallery" style="margin-top:16px;">
+          <!-- Replace with your images -->
+          <img src="photo4.jpg" alt="Amina 1" />
+          <img src="photo 3.jpg" alt="Amina 2" />
+          <img src="photo5.jpg" alt="Amina 3" />
+        </div>
+
+        <div style="text-align:center; margin-top:14px;">
+          <div style="font-weight:700; color:var(--accent); font-size:1.05rem;">With all my love — From Hafza 💫</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RIGHT: Music + extras -->
+    <aside class="right-panel">
+      <div class="card music-card" style="width:100%;">
+        <div style="width:64px; height:64px; border-radius:12px; background:linear-gradient(135deg, rgba(0,0,0,0.05), rgba(255,255,255,0.2)); display:flex; align-items:center; justify-content:center; font-size:1.6rem;">♪</div>
+        <div class="music-info">
+          <div style="font-weight:700;">Now Playing</div>
+          <div id="nowPlaying" style="font-size:0.95rem; color:rgba(0,0,0,0.6);">Birthday-piano</div>
+        </div>
+        <div class="music-controls">
+          <button class="btn small" id="playBtn">Play</button>
+          <button class="btn small" id="pauseBtn">Pause</button>
+        </div>
+      </div>
+
+      <div class="card" style="text-align:left;">
+        <div style="font-weight:700; margin-bottom:8px;">Party Extras</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn small" id="sparkleToggle">Toggle Sparkles</button>
+          <button class="btn small" id="balloonToggle">Toggle Balloons</button>
+          <button class="btn small" id="confettiBtn">Trigger Confetti</button>
+        </div>
+      </div>
+
+      
+    </aside>
+  </main>
+
+  <footer>Made with ❤️ by Hafza — surprise Amina with love ✨</footer>
+</div>
+
+<!-- Audio elements (do not autoplay until user clicks gift) -->
+<audio id="audioPiano" preload="auto">
+  <source src="happy-birthday-368842.mp3" type="audio/mpeg" />
+</audio>
+<audio id="audioPop" preload="auto">
+  <source src="background-music-soft-piano-412324.mp3" type="audio/mpeg" />
+</audio>
+
+<!-- Confetti canvas (on top) -->
+<canvas id="confettiCanvas" style="position:fixed; inset:0; pointer-events:none; z-index:55;"></canvas>
+
+<script>
+/* ---------------------------
+   Theme configuration
+   --------------------------- */
+const themes = {
+  theme1: { '--bg1':'#ffd1e6','--bg2':'#f3d1ff','--accent':'#ff1493','--muted':'#3b2d3b' },
+  theme2: { '--bg1':'#e6f6ff','--bg2':'#fff6e0','--accent':'#ff8c42','--muted':'#34424a' },
+  theme3: { '--bg1':'#fff8fb','--bg2':'#e9fff6','--accent':'#ff6fb1','--muted':'#3b3b3b' }
+};
+function applyTheme(obj){ for(const k in obj) document.documentElement.style.setProperty(k,obj[k]); }
+document.getElementById('theme1').addEventListener('click', ()=> applyTheme(themes.theme1));
+document.getElementById('theme2').addEventListener('click', ()=> applyTheme(themes.theme2));
+document.getElementById('theme3').addEventListener('click', ()=> applyTheme(themes.theme3));
+// set default
+applyTheme(themes.theme1);
+
+/* ---------------------------
+   Gift / Open logic
+   --------------------------- */
+const giftOverlay = document.getElementById('gift-overlay');
+const main = document.getElementById('main');
+const giftBtn = document.getElementById('giftBtn');
+const openNow = document.getElementById('openNow');
+const skipAnim = document.getElementById('skipAnim');
+
+function revealPage(playAudio=true){
+  // small reveal animation
+  giftOverlay.style.transition='opacity .9s ease';
+  giftOverlay.style.opacity='0';
+  setTimeout(()=> giftOverlay.style.display='none',900);
+  main.style.display='block';
+  if(playAudio) startAudioBasedOnSelect(); // play currently selected audio
+  startParticles(); // start background particles (hearts/sparkles or balloon)
+}
+giftBtn.addEventListener('click', ()=> revealPage(true));
+openNow.addEventListener('click', ()=> revealPage(true));
+skipAnim.addEventListener('click', ()=> revealPage(false));
+
+
+/* ---------------------------
+   Slides (messages) logic
+   --------------------------- */
+let current = 0;
+const slides = Array.from(document.querySelectorAll('.slide'));
+const dotsWrap = document.getElementById('dots');
+let autoOn = true, autoTimer = null;
+function renderDots(){
+  dotsWrap.innerHTML = '';
+  slides.forEach((s,i)=> {
+    const d = document.createElement('div'); d.className='dot' + (i===0?' active':''); d.dataset.i=i;
+    d.addEventListener('click', ()=> goToSlide(i));
+    dotsWrap.appendChild(d);
+  });
+}
+function goToSlide(i){
+  slides.forEach(s=> s.classList.remove('active'));
+  slides[i].classList.add('active');
+  current = i;
+  updateDots();
+}
+function updateDots(){ Array.from(dotsWrap.children).forEach((d,idx)=> d.classList.toggle('active', idx===current)); }
+document.getElementById('prevSlide').addEventListener('click', ()=> goToSlide((current-1+slides.length)%slides.length));
+document.getElementById('nextSlide').addEventListener('click', ()=> goToSlide((current+1)%slides.length));
+document.getElementById('autoToggle').addEventListener('click', ()=>{
+  autoOn = !autoOn; document.getElementById('autoToggle').textContent = 'Auto: '+(autoOn?'On':'Off');
+  if(autoOn) startAuto(); else stopAuto();
+});
+function startAuto(){ stopAuto(); autoTimer = setInterval(()=> goToSlide((current+1)%slides.length), 5000); }
+function stopAuto(){ if(autoTimer) clearInterval(autoTimer); autoTimer = null; }
+renderDots(); startAuto();
+
+/* ---------------------------
+   Music control
+   --------------------------- */
+const piano = document.getElementById('audioPiano');
+const pop = document.getElementById('audioPop');
+const nowPlaying = document.getElementById('nowPlaying');
+const musicSelect = document.getElementById('musicSelect');
+
+document.getElementById('playBtn').addEventListener('click', ()=> { startAudioBasedOnSelect(); });
+document.getElementById('pauseBtn').addEventListener('click', ()=> { piano.pause(); pop.pause(); });
+
+musicSelect.addEventListener('change', ()=> {
+  const v = musicSelect.value; nowPlaying.textContent = (v==='piano'?'Soft Piano': v==='pop'?'Happy Pop':'Muted');
+  // if main visible & playing requested, play
+  if(main.style.display==='block' && v!=='none') startAudioBasedOnSelect();
+  else { piano.pause(); pop.pause(); piano.currentTime=0; pop.currentTime=0; }
+});
+
+function startAudioBasedOnSelect(){
+  const val = musicSelect.value;
+  piano.pause(); pop.pause();
+  piano.currentTime = 0; pop.currentTime = 0;
+  if(val==='piano'){ piano.volume = 0.7; piano.play().catch(()=>{}); nowPlaying.textContent = 'Soft Piano'; }
+  else if(val==='pop'){ pop.volume = 0.7; pop.play().catch(()=>{}); nowPlaying.textContent = 'Happy Pop'; }
+}
+
+/* ---------------------------
+   Particles: hearts/sparkles & balloons
+   --------------------------- */
+const particleCanvas = document.getElementById('particles');
+const ctx = particleCanvas.getContext('2d');
+let particlesRunning = false, particleMode = 'hearts';
+function resizeCanvas(){ particleCanvas.width = innerWidth; particleCanvas.height = innerHeight; }
+addEventListener('resize', resizeCanvas); resizeCanvas();
+
+let particles = [];
+function startParticles(){
+  particleMode = document.getElementById('effectSelect').value || 'hearts';
+  if(particlesRunning) return;
+  particlesRunning = true;
+  createParticles();
+  animateParticles();
+}
+
+function createParticles(){
+  particles = [];
+  const count = 60;
+  for(let i=0;i<count;i++){
+    particles.push({
+      x: Math.random()*innerWidth,
+      y: Math.random()*innerHeight,
+      vx: (Math.random()-0.5)*0.6,
+      vy: - (Math.random()*0.6+0.2),
+      size: Math.random()*14+6,
+      life: Math.random()*200+200,
+      type: Math.random() > 0.6 ? 'heart' : 'spark'
+    });
+  }
+}
+
+function animateParticles(){
+  if(!particlesRunning) return;
+  ctx.clearRect(0,0,particleCanvas.width,particleCanvas.height);
+  for(let i=0;i<particles.length;i++){
+    const p = particles[i];
+    // movement
+    p.x += p.vx; p.y += p.vy; p.life--;
+    if(p.life < 0 || p.y < -60 || p.x < -60 || p.x > innerWidth+60){
+      // respawn at bottom
+      p.x = Math.random()*innerWidth; p.y = innerHeight + Math.random()*60; p.life = Math.random()*200+200;
+    }
+    // draw
+    if(p.type==='heart' && (particleMode==='hearts' || particleMode==='both')){
+      drawHeart(p.x, p.y, p.size, `hsla(${Math.random()*340},80%,60%,0.95)`);
+    } else if(p.type==='spark' && (particleMode==='hearts' || particleMode==='both')){
+      drawSpark(p.x, p.y, p.size*0.5);
+    }
+  }
+  requestAnimationFrame(animateParticles);
+}
+
+function drawHeart(x,y,s,color){
+  ctx.save();
+  ctx.translate(x,y);
+  ctx.scale(s/24,s/24);
+  ctx.beginPath();
+  ctx.moveTo(0,0);
+  ctx.bezierCurveTo(-12,-10,-22,0,-12,12);
+  ctx.bezierCurveTo(0,28,12,18,12,18);
+  ctx.bezierCurveTo(22,0,12,-10,0,0);
+  ctx.closePath();
+  ctx.fillStyle = color; ctx.fill();
+  ctx.restore();
+}
+function drawSpark(x,y,s){
+  ctx.beginPath();
+  ctx.arc(x,y,s,0,Math.PI*2);
+  ctx.fillStyle = 'rgba(255,255,255,0.9)';
+  ctx.fill();
+}
+
+/* Balloon layer (separate canvas for balloons is optional) */
+const confettiCanvas = document.getElementById('confettiCanvas');
+const cctx = confettiCanvas.getContext('2d');
+function resizeConfetti(){ confettiCanvas.width = innerWidth; confettiCanvas.height = innerHeight; }
+addEventListener('resize', resizeConfetti); resizeConfetti();
+
+let balloons = [], balloonsAnimating=false;
+function startBalloons(){
+  balloonsAnimating = true;
+  balloons = [];
+  for(let i=0;i<18;i++){
+    balloons.push({
+      x: Math.random()*innerWidth, y: innerHeight + Math.random()*200,
+      vy: - (1 + Math.random()*1.8), size: 30+Math.random()*40, color:`hsl(${Math.random()*360}, 80%, 65%)`, sway: Math.random()*0.02
+    });
+  }
+  animateBalloons();
+}
+function animateBalloons(){
+  if(!balloonsAnimating) return;
+  cctx.clearRect(0,0,confettiCanvas.width, confettiCanvas.height);
+  balloons.forEach(b=>{
+    b.x += Math.sin(performance.now()/500 + b.size) * 0.6;
+    b.y += b.vy;
+    // draw balloon
+    cctx.beginPath(); cctx.ellipse(b.x, b.y, b.size*0.7, b.size, 0, 0, Math.PI*2);
+    cctx.fillStyle = b.color; cctx.fill();
+    // string
+    cctx.beginPath(); cctx.moveTo(b.x, b.y + b.size); cctx.lineTo(b.x, b.y + b.size + 30); cctx.strokeStyle='rgba(0,0,0,0.08)'; cctx.stroke();
+    if(b.y + b.size < -40){ b.y = innerHeight + Math.random()*80; b.x = Math.random()*innerWidth; }
+  });
+  requestAnimationFrame(animateBalloons);
+}
+
+/* Effect toggles & UI */
+document.getElementById('effectSelect').addEventListener('change', ()=>{
+  const val = document.getElementById('effectSelect').value;
+  if(val === 'balloons'){ particlesRunning=false; ctx.clearRect(0,0,particleCanvas.width,particleCanvas.height); startBalloons(); }
+  else if(val === 'hearts'){ balloonsAnimating=false; cctx.clearRect(0,0,confettiCanvas.width,confettiCanvas.height); startParticles(); }
+  else if(val === 'both'){ startParticles(); startBalloons(); }
+  else { particlesRunning=false; balloonsAnimating=false; ctx.clearRect(0,0,particleCanvas.width,particleCanvas.height); cctx.clearRect(0,0,confettiCanvas.width,confettiCanvas.height); }
+});
+
+document.getElementById('sparkleToggle').addEventListener('click', ()=> {
+  const sel = document.getElementById('effectSelect');
+  sel.value = (sel.value==='hearts'?'none':'hearts');
+  sel.dispatchEvent(new Event('change'));
+});
+document.getElementById('balloonToggle').addEventListener('click', ()=> {
+  const sel = document.getElementById('effectSelect');
+  sel.value = (sel.value==='balloons'?'none':'balloons');
+  sel.dispatchEvent(new Event('change'));
+});
+
+/* Confetti function (one-shot) */
+function triggerConfetti(){
+  const conf = [];
+  for(let i=0;i<180;i++){
+    conf.push({
+      x: innerWidth/2 + (Math.random()-0.5)*500,
+      y: innerHeight/3 + (Math.random()-0.5)*200,
+      vx:(Math.random()-0.5)*8, vy: (Math.random()*-8)-2, r: Math.random()*6+3,
+      c: `hsl(${Math.random()*360},80%,60%)`, life: 120+Math.random()*80
+    });
+  }
+  (function run(){
+    cctx.clearRect(0,0,confettiCanvas.width, confettiCanvas.height);
+    conf.forEach((p,idx)=>{
+      p.x += p.vx; p.y += p.vy; p.vy += 0.25; p.life--;
+      cctx.beginPath(); cctx.fillStyle = p.c; cctx.fillRect(p.x,p.y,p.r, p.r*1.6);
+    });
+    conf.forEach((p,i)=> { if(p.life<=0) conf.splice(i,1); });
+    if(conf.length>0) requestAnimationFrame(run);
+    else cctx.clearRect(0,0,confettiCanvas.width, confettiCanvas.height);
+  })();
+}
+document.getElementById('confettiBtn').addEventListener('click', triggerConfetti);
+
+/* Quick toggles for elements */
+document.getElementById('skipAnim').addEventListener('click', ()=> { /* done above */ });
+document.getElementById('openNow').addEventListener('click', ()=> { /* done above */ });
+
+/* ---------------------------
+   Initial small UX touches
+   --------------------------- */
+// Clicking anywhere on overlay gift opens too
+giftOverlay.addEventListener('click', (e)=>{
+  if(e.target === giftOverlay) return;
+});
+
+// Start default particle mode when page reveals
+document.getElementById('effectSelect').value = 'hearts';
+
+/* ---------------------------
+   Accessibility: add keyboard support
+   --------------------------- */
+document.addEventListener('keydown', (e)=>{
+  if(e.key === 'ArrowRight') document.getElementById('nextSlide').click();
+  if(e.key === 'ArrowLeft') document.getElementById('prevSlide').click();
+});
+
+/* ---------------------------
+   Helpful dev note:
+   - Replace photo1.jpg, photo2.jpg, photo3.jpg with your images.
+   - Replace birthday-piano.mp3 and birthday-pop.mp3 with your audio files.
+   - For autoplay issues: audio plays after the gift click (user gesture), so browsers allow playback.
+   --------------------------- */
+
+</script>
+</body>
+</html>
